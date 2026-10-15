@@ -3,6 +3,7 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import type { Session } from "@supabase/supabase-js";
 import { supabase } from "../../lib/supabase";
+import { categories } from "../../lib/categories";
 
 type Product = {
   id: string;
@@ -109,9 +110,9 @@ function Dashboard({ session }: { session: Session }) {
           <input className={input} type="number" placeholder="Price (Rs.)" value={price} onChange={(e) => setPrice(e.target.value)} required />
           <textarea className={input} placeholder="Description" rows={3} value={description} onChange={(e) => setDescription(e.target.value)} />
           <select className={input} value={category} onChange={(e) => setCategory(e.target.value)}>
-  <option value="earrings">Earrings</option>
-  <option value="necklaces">Necklaces</option>
-  <option value="bracelets">Bracelets</option>
+  {categories.map((c) => (
+    <option key={c.value} value={c.value}>{c.label}</option>
+  ))}
 </select>
           <input id="photo" className={input} type="file" accept="image/*" onChange={(e) => setFile(e.target.files?.[0] ?? null)} />
           {message && <p className="text-sm">{message}</p>}

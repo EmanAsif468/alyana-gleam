@@ -4,6 +4,7 @@ import { Suspense, useEffect, useState } from "react";
 import Link from "next/link";
 import { useParams, useRouter } from "next/navigation";
 import { supabase } from "../../../../lib/supabase";
+import { categories } from "../../../../lib/categories";
 
 type SubmitLike = { preventDefault: () => void };
 
@@ -127,9 +128,9 @@ function EditProductForm() {
           <input className={input} type="number" placeholder="Price (Rs.)" value={price} onChange={(e) => setPrice(e.target.value)} required />
           <textarea className={input} placeholder="Description" rows={3} value={description} onChange={(e) => setDescription(e.target.value)} />
           <select className={input} value={category} onChange={(e) => setCategory(e.target.value)}>
-            <option value="earrings">Earrings</option>
-            <option value="necklaces">Necklaces</option>
-            <option value="bracelets">Bracelets</option>
+            {categories.map((c) => (
+              <option key={c.value} value={c.value}>{c.label}</option>
+            ))}
           </select>
 
           <div>

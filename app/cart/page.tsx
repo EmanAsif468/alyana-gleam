@@ -9,7 +9,7 @@ export default function CartPage() {
   return (
     <main className="min-h-screen bg-[#4a5233] text-[#f3e9d8] p-6 md:p-10">
       <div className="max-w-3xl mx-auto">
-        <Link href="/" className="text-sm opacity-80">
+        <Link href="/shop" className="text-sm opacity-80">
           ← Continue shopping
         </Link>
         <h1 className="text-2xl tracking-[0.2em] mt-4 mb-8">YOUR CART</h1>

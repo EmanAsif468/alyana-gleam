@@ -62,7 +62,7 @@ export default function CheckoutPage() {
       <main className="min-h-screen bg-[#4a5233] text-[#f3e9d8] flex flex-col items-center justify-center px-6 text-center">
         <h1 className="text-3xl tracking-[0.2em]">THANK YOU ✨</h1>
         <p className="mt-4">order is placed successfully.</p>
-        <Link href="/" className="mt-8 bg-[#f3e9d8] text-[#3b4226] rounded px-6 py-2">
+        <Link href="/shop" className="mt-8 bg-[#f3e9d8] text-[#3b4226] rounded px-6 py-2">
           Back to shop
         </Link>
       </main>

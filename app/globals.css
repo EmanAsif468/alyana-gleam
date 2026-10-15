@@ -29,3 +29,6 @@ body {
   background-image: radial-gradient(rgba(201, 164, 92, 0.22) 1px, transparent 1.5px);
   background-size: 26px 26px;
 }
+.font-display {
+  font-family: var(--font-cormorant), Georgia, serif;
+}
