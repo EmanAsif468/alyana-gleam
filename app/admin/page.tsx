@@ -103,6 +103,9 @@ function Dashboard({ session }: { session: Session }) {
         <Link href="/admin/orders" className="inline-block mt-3 border border-[#f3e9d8] rounded px-4 py-1 text-sm">
   View orders
 </Link>
+<Link href="/admin/messages" className="inline-block mt-3 ml-3 border border-[#f3e9d8] rounded px-4 py-1 text-sm">
+  View messages
+</Link>
 
         <form onSubmit={handleAdd} className="mt-8 bg-[#f3e9d8] text-[#3b4226] rounded-xl p-6 space-y-4">
           <h2 className="text-lg tracking-[0.15em]">NEW PRODUCT</h2>

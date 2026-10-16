@@ -1,9 +1,11 @@
+import FeaturedProducts from "../components/FeaturedProducts";
 import { Suspense } from "react";
 import Link from "next/link";
 import { supabase } from "../lib/supabase";
 import FadeIn from "../components/FadeIn";
 import ProductGrid from "../components/ProductGrid";
 import { categories } from "../lib/categories";
+
 
 
 const promises = [
@@ -20,7 +22,7 @@ async function NewArrivals() {
     .order("created_at", { ascending: false })
     .limit(6);
 
-  if (error) return <p className="text-center">Products load nahi ho sakay.</p>;
+  if (error) return <p className="text-center">product cannot be loaded.</p>;
   if (!products || products.length === 0)
     return <p className="text-center opacity-80">New pieces coming soon.</p>;
   return <ProductGrid products={products} />;

@@ -4,6 +4,8 @@ import { Cormorant_Garamond, Geist, Geist_Mono } from "next/font/google";
 import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
 import "./globals.css";
+import WhatsAppButton from "../components/WhatsAppButton";
+import { WishlistProvider } from "../lib/wishlist";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -28,18 +30,23 @@ export const metadata: Metadata = {
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
-  return (
-    <html
-      lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} ${cormorant.variable} h-full antialiased`}
-    >
-      <body className="min-h-full flex flex-col">
-        <CartProvider>
+  
+return (
+  <html
+    lang="en"
+    className={`${geistSans.variable} ${geistMono.variable} ${cormorant.variable} h-full antialiased`}
+  >
+    <body className="min-h-full flex flex-col">
+      <CartProvider>
+        <WishlistProvider>
+          <WhatsAppButton />
           <Navbar />
           {children}
           <Footer />
-        </CartProvider>
-      </body>
-    </html>
-  );
+        </WishlistProvider>
+      </CartProvider>
+    </body>
+  </html>
+);
+
 }

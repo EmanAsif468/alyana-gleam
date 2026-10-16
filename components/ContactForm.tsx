@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { supabase } from "../lib/supabase";
 
 type SubmitLike = { preventDefault: () => void; currentTarget: HTMLFormElement };
 
@@ -10,20 +11,29 @@ export default function ContactForm() {
   async function handleSubmit(e: SubmitLike) {
     e.preventDefault();
     const form = e.currentTarget;
-    setStatus("sending");
-    try {
-      const formData = new FormData(form);
-      const res = await fetch("/__forms.html", {
-        method: "POST",
-        headers: { "Content-Type": "application/x-www-form-urlencoded" },
-        body: new URLSearchParams(formData as unknown as Record<string, string>).toString(),
-      });
-      if (!res.ok) throw new Error();
+    const data = new FormData(form);
+
+    // spam se bachao: yeh chhupa hua box sirf bots bharte hain
+    if (data.get("bot-field")) {
       form.reset();
       setStatus("sent");
-    } catch {
-      setStatus("error");
+      return;
     }
+
+    setStatus("sending");
+    const { error } = await supabase.from("messages").insert({
+      name: String(data.get("name") ?? ""),
+      email: String(data.get("email") ?? ""),
+      phone: String(data.get("phone") ?? "") || null,
+      message: String(data.get("message") ?? ""),
+    });
+
+    if (error) {
+      setStatus("error");
+      return;
+    }
+    form.reset();
+    setStatus("sent");
   }
 
   const input = "w-full border border-[#c9b98f] rounded px-3 py-2 bg-white";
@@ -41,18 +51,10 @@ export default function ContactForm() {
   }
 
   return (
-    <form
-      name="contact"
-      method="POST"
-      data-netlify="true"
-      netlify-honeypot="bot-field"
-      onSubmit={handleSubmit}
-      className="space-y-4"
-    >
-      <input type="hidden" name="form-name" value="contact" />
+    <form onSubmit={handleSubmit} className="space-y-4">
       <p className="hidden">
         <label>
-          Don&apos;t fill this out: <input name="bot-field" />
+          Don&apos;t fill this out: <input name="bot-field" tabIndex={-1} autoComplete="off" />
         </label>
       </p>
       <input className={input} name="name" placeholder="Your name" required />
