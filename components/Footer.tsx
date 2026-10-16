@@ -43,7 +43,9 @@ export default function Footer() {
       <div className="text-center text-xs pb-6 space-y-3">
   <div className="flex justify-center gap-5 text-sm">
     <a
-      href="https://instagram.com/https://www.instagram.com/alyana_gleam?vrfl=bDVkbnhtdWIxanBl"
+      
+href="https://www.instagram.com/alyana_gleam/"
+
       target="_blank"
       rel="noopener noreferrer"
       className="opacity-80 hover:opacity-100 hover:text-[#c9a45c]"
